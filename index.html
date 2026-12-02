@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back button check</title>
+  <style>
+    :root { color-scheme: light dark; font: 17px/1.55 Inter, "Segoe UI", sans-serif; }
+    body { margin: 0; color: #172d2b; background: #edf2ec; }
+    main { max-width: 40rem; margin: 0 auto; padding: clamp(1.1rem, 4vw, 2.7rem); }
+    h1 { margin: 0 0 .25rem; line-height: 1.1; font-size: clamp(2rem, 6vw, 3rem); }
+    h2 { margin: 0 0 .45rem; line-height: 1.25; font-size: 1.2rem; }
+    p { margin: .3rem 0 .8rem; }
+    section { background: #fff; border: 1px solid #bbc9bf; padding: 1.05rem 1.2rem; border-radius: .65rem; margin: 1.2rem 0; }
+    ol { padding-left: 1.45rem; }
+    li + li { margin-top: .4rem; }
+    button { background: #124a41; color: white; border: 0; border-radius: .4rem; font: inherit; font-weight: 600; padding: .5rem 1.1rem; cursor: pointer; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #a85700; outline-offset: 3px; }
+    a { color: #076354; }
+    details { margin-top: 1.2rem; }
+    summary { cursor: pointer; }
+    #result { padding-left: 1.4rem; }
+    #result:empty { display: none; }
+    #result li { overflow-wrap: anywhere; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e3f0e5; background: #142522; }
+      section { background: #1d3430; border-color: #49625a; }
+      a { color: #8de1c3; }
+      button { background: #9ae0c7; color: #112823; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Back button check</h1>
+    <p>Check that the left paddle sends Cross (×), the right sends Circle (○), and both assignments survive a USB reconnect.</p>
+    <section aria-labelledby="instruction">
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="instruction">Connect your controller</h2>
+        <p id="detail">Use a USB data cable, keep this tab in front, then press and release a button on the controller.</p>
+      </div>
+      <ul id="result" aria-label="Completed comparisons"></ul>
+      <button id="reset" type="button">Start over</button>
+    </section>
+    <details open>
+      <summary>Set up the DualSense Edge on Windows</summary>
+      <ol>
+        <li>Connect the controller by USB and open PlayStation Accessories. Select the controller and create a custom profile.</li>
+        <li>Under Button Assignments, assign the left back button to Cross and the right back button to Circle. Save the profile and switch to it using its Fn shortcut.</li>
+        <li>Close any input remapper that exposes a second controller. Return here and press each button when prompted. Keep Bluetooth off for the USB reconnect check.</li>
+      </ol>
+      <p><a href="https://controller.dl.playstation.net/controller/lang/en/2100005.html">Sony’s Windows profile guide</a></p>
+    </details>
+    <details>
+      <summary>No controller detected?</summary>
+      <p>Try a direct USB port and a cable known to transfer data. On Windows, press Win + R and run <code>joy.cpl</code> to check whether Windows sees the controller. The browser reads the button events exposed by the operating system. Check the profile in your target game after this test.</p>
+    </details>
+  </main>
+  <script src="./check.js"></script>
+</body>
+</html>
